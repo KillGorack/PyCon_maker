@@ -26,11 +26,31 @@ dotnet run
 ```
 The library folder is found next to or above the app, or chosen with the folder button (remembered).
 
-## Windows build
+## Install on Linux (this PC)
 ```
-dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/win
+dotnet publish -c Release -r linux-x64 --self-contained false -p:PublishSingleFile=true -o ~/.local/share/IconLibrary/app
+ln -sf ~/.local/share/IconLibrary/app/IconLibrary ~/.local/bin/icon-library
 ```
-Copy `publish/win/IconLibrary.exe` to the Windows PC and pick the library folder on first start.
+Menu entry: `~/.local/share/applications/icon-library.desktop` (Exec `~/.local/bin/icon-library`).
+To update, rerun the publish line.
+
+## Install on Windows
+Build (on the Linux PC):
+1. `cd /home/dave/dev/python/PyCon_Maker`
+2. `dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/win`
+3. Expect one file, `publish/win/IconLibrary.exe` (about 80 MB, .NET included, nothing else to install).
+
+On the Windows PC:
+1. Make a library folder, e.g. `C:\Icons\library`.
+2. Put each icon set in its own subfolder: `library\<LibraryName>\` (copy `KillGorack` and `Lucide` too if wanted).
+3. Start `IconLibrary.exe` and pick `C:\Icons\library` when asked (remembered).
+4. The toolbar shows the icon count and each subfolder appears in the sidebar.
+
+Notes:
+- The exe is unsigned, so SmartScreen may warn on first start (or IT policy may block it).
+- Filled icons work and take the color; the stroke slider only affects stroked parts.
+- Multi-color icons become one color (all colors are dropped).
+- Skipped files: hover the toolbar note to see which and why.
 
 ## Use
 - Click selects, Ctrl+click adds, Shift+click selects a range, Ctrl+A all, Esc clears.

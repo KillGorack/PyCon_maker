@@ -1,9 +1,8 @@
-build/
-dist/
-__pycache__/
-*.egg-info/
-releases/
-.venv/
+bin/
+obj/
+publish/
 .claude/
-# your own icon library: personal artwork + themes. Remove this line to keep it in git.
-library/
+
+# Icon libraries: only my own icons go in git. Downloaded libraries (Lucide...) and the scan cache stay out.
+library/*
+!library/KillGorack/

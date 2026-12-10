@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="using:IconLibrary.Views"
+        x:Class="IconLibrary.MainWindow"
+        Title="Icon Library" Width="1200" Height="780" MinWidth="760" MinHeight="480">
+  <Grid Margin="10" RowDefinitions="Auto,10,*" ColumnDefinitions="200,10,*,10,260">
+
+    <!-- toolbar: navigation | note | app -->
+    <Border Classes="panel" Grid.ColumnSpan="5" Padding="7,6">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+        <Button Classes="icon" Name="ScanButton" ToolTip.Tip="Scan library (F5)"><v:UiIcon Icon="refresh-cw" /></Button>
+        <Button Classes="icon" Name="FolderButton" Grid.Column="1" Margin="6,0,0,0" ToolTip.Tip="Library folder"><v:UiIcon Icon="folder-open" /></Button>
+        <TextBlock Name="NoteText" Grid.Column="2" Margin="14,0" Classes="muted" />
+        <Button Classes="icon" Name="ThemeButton" Grid.Column="3" ToolTip.Tip="Light / dark"><v:UiIcon Icon="sun" x:Name="ThemeIcon" /></Button>
+      </Grid>
+    </Border>
+
+    <!-- libraries -->
+    <Border Classes="panel" Grid.Row="2" Padding="4,14">
+      <ListBox Name="LibraryList" SelectionMode="Single" />
+    </Border>
+
+    <!-- search + grid -->
+    <Border Classes="panel" Grid.Row="2" Grid.Column="2">
+      <Grid RowDefinitions="Auto,10,*">
+        <TextBox Name="SearchBox" Watermark="Search" Height="32" MinHeight="32" VerticalContentAlignment="Center" />
+        <ScrollViewer Name="GridScroll" Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+          <v:IconGrid Name="Icons" />
+        </ScrollViewer>
+      </Grid>
+    </Border>
+
+    <!-- customizer + export -->
+    <Border Classes="panel" Grid.Row="2" Grid.Column="4">
+      <StackPanel>
+        <Grid ColumnDefinitions="*,Auto" Margin="0,-6,-7,6">
+          <TextBlock Classes="heading" Text="Customizer" />
+          <Button Classes="icon" Name="ResetButton" Grid.Column="1" ToolTip.Tip="Reset"><v:UiIcon Icon="rotate-ccw" /></Button>
+        </Grid>
+        <Grid ColumnDefinitions="88,*,6,40" RowDefinitions="36,3,36,3,36,3,36">
+          <TextBlock Classes="muted" Text="Color" />
+          <Grid Grid.Column="1" Grid.ColumnSpan="3" ColumnDefinitions="Auto,6,*">
+            <Border Name="Swatch" Width="20" Height="20" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource RuleBrush}" />
+            <TextBox Name="ColorBox" Grid.Column="2" Watermark="default" Height="32" MinHeight="32" VerticalContentAlignment="Center" />
+          </Grid>
+
+          <TextBlock Grid.Row="2" Classes="muted" Text="Stroke" />
+          <Slider Name="StrokeSlider" Grid.Row="2" Grid.Column="1" Minimum="0.5" Maximum="4" TickFrequency="0.25" IsSnapToTickEnabled="True" />
+          <TextBlock Name="StrokeValue" Grid.Row="2" Grid.Column="3" Classes="muted" HorizontalAlignment="Right" />
+
+          <TextBlock Grid.Row="4" Classes="muted" Text="Size" />
+          <Slider Name="SizeSlider" Grid.Row="4" Grid.Column="1" Minimum="16" Maximum="96" TickFrequency="4" IsSnapToTickEnabled="True" />
+          <TextBlock Name="SizeValue" Grid.Row="4" Grid.Column="3" Classes="muted" HorizontalAlignment="Right" />
+
+          <TextBlock Grid.Row="6" Classes="muted" Text="Non-scaling" ToolTip.Tip="Stroke width stays in pixels at any size" />
+          <ToggleSwitch Name="NonScalingSwitch" Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="3" OnContent="" OffContent="" />
+        </Grid>
+
+        <StackPanel Name="ExportSection" Margin="0,16,0,0" IsVisible="False">
+          <Grid ColumnDefinitions="*,Auto" Height="32" Margin="0,0,0,6">
+            <TextBlock Classes="heading" Text="Export" />
+            <TextBlock Name="SelectedCount" Grid.Column="1" Classes="muted" />
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button Name="SvgButton" Content="SVG" />
+            <Button Name="PngButton" Content="PNG" />
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

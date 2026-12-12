@@ -36,7 +36,7 @@ To update, rerun the publish line.
 
 ## Install on Windows
 Build (on the Linux PC):
-1. `cd /home/dave/dev/python/PyCon_Maker`
+1. `cd /home/dave/dev/csharp/PyCon_Maker`
 2. `dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/win`
 3. Expect one file, `publish/win/IconLibrary.exe` (about 80 MB, .NET included, nothing else to install).
 

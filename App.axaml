@@ -9,6 +9,7 @@
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="WindowBrush" Color="#262626" />
           <SolidColorBrush x:Key="SurfaceBrush" Color="#171717" />
+          <SolidColorBrush x:Key="PanelBorderBrush" Color="#333333" />
           <SolidColorBrush x:Key="TextBrush" Color="#B1B1B1" />
           <SolidColorBrush x:Key="TextStrongBrush" Color="#D4D4D4" />
           <SolidColorBrush x:Key="MutedBrush" Color="#8F8F8F" />
@@ -21,6 +22,7 @@
         <ResourceDictionary x:Key="Light">
           <SolidColorBrush x:Key="WindowBrush" Color="#BDB5A3" />
           <SolidColorBrush x:Key="SurfaceBrush" Color="#DED6C3" />
+          <SolidColorBrush x:Key="PanelBorderBrush" Color="#A69D89" />
           <SolidColorBrush x:Key="TextBrush" Color="#332D24" />
           <SolidColorBrush x:Key="TextStrongBrush" Color="#252118" />
           <SolidColorBrush x:Key="MutedBrush" Color="#6B6252" />

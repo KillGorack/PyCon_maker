@@ -26,25 +26,19 @@ dotnet run
 ```
 The library folder is found next to or above the app, or chosen with the folder button (remembered).
 
-## Install on Linux (this PC)
-```
-dotnet publish -c Release -r linux-x64 --self-contained false -p:PublishSingleFile=true -o ~/.local/share/IconLibrary/app
-ln -sf ~/.local/share/IconLibrary/app/IconLibrary ~/.local/bin/icon-library
-```
-Menu entry: `~/.local/share/applications/icon-library.desktop` (Exec `~/.local/bin/icon-library`).
-To update, rerun the publish line.
+## Install or update
+1. Close Icon Library.
+2. `~/dev/csharp/install.sh PyCon_Maker`
+
+It installs to `~/.local/opt/icon-library` with the `icon-library` command and a menu entry, and builds the
+downloads `~/dev/csharp/_binaries/icon-library-<version>-linux-x86_64.tar.gz` and `...-win-x64.zip`.
 
 ## Install on Windows
-Build (on the Linux PC):
-1. `cd /home/dave/dev/csharp/PyCon_Maker`
-2. `dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish/win`
-3. Expect one file, `publish/win/IconLibrary.exe` (about 80 MB, .NET included, nothing else to install).
-
-On the Windows PC:
-1. Make a library folder, e.g. `C:\Icons\library`.
-2. Put each icon set in its own subfolder: `library\<LibraryName>\` (copy `KillGorack` and `Lucide` too if wanted).
-3. Start `IconLibrary.exe` and pick `C:\Icons\library` when asked (remembered).
-4. The toolbar shows the icon count and each subfolder appears in the sidebar.
+1. Unzip `icon-library-<version>-win-x64.zip` and run `install.cmd` in it (adds Icon Library to the Start menu).
+2. Make a library folder, e.g. `C:\Icons\library`.
+3. Put each icon set in its own subfolder: `library\<LibraryName>\` (copy `KillGorack` and `Lucide` too if wanted).
+4. Start Icon Library and pick `C:\Icons\library` when asked (remembered).
+5. The toolbar shows the icon count and each subfolder appears in the sidebar.
 
 Notes:
 - The exe is unsigned, so SmartScreen may warn on first start (or IT policy may block it).

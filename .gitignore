@@ -6,3 +6,4 @@ publish/
 # Icon libraries: only my own icons go in git. Downloaded libraries (Lucide...) and the scan cache stay out.
 library/*
 !library/KillGorack/
+ 
